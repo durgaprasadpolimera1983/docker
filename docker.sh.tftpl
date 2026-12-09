@@ -1,17 +1,15 @@
 #!/bin/bash
-user_data = <<-EOF
-  #!/bin/bash
-  growpart /dev/nvme0n1 ${var.partition_number}
-  lvextend -r -L +${var.extend_size}G /dev/mapper/RootVG-varVol
-  xfs_growfs /var
+set -e
+growpart /dev/nvme0n1 ${partition_number}
+lvextend -r -L +${extend_size}G /dev/mapper/RootVG-varVol
+xfs_growfs /var
 
-  dnf -y install dnf-plugins-core
-  dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
-  dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+dnf -y install dnf-plugins-core
+dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-  systemctl enable --now docker
-  usermod -aG docker ec2-user
-EOF
+systemctl enable --now docker
+usermod -aG docker ec2-user
 
 
 
