@@ -1,5 +1,6 @@
 #!/bin/bash
-set -e
+set -euo pipefail
+
 growpart /dev/nvme0n1 ${partition_number}
 lvextend -r -L +${extend_size}G /dev/mapper/RootVG-varVol
 xfs_growfs /var
@@ -10,6 +11,9 @@ dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker
 
 systemctl enable --now docker
 usermod -aG docker ec2-user
+
+
+
 
 
 
